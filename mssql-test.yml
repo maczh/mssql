@@ -1,0 +1,27 @@
+go:
+  data:
+    # 单连接 DSN (sqlserver:// 格式, 由 gorm.io/driver/sqlserver 解析)
+    # user:pass@host:port?database=xxx&encrypt=...
+    mssql:
+      dsn: "sqlserver://sa:Your_password123@localhost:1433?database=test&encrypt=disable"
+
+    # 是否开启 GORM Debug (打印 SQL)
+      debug: false
+
+    # 查询缓存: true 时启用 (默认进程内内存缓存; 配置 mssql_cache_redis 则改用 Redis)
+      enabled: false
+    # mssql_cache_redis: "127.0.0.1:6379"   # 可选: redis 地址 host:port
+    # mssql_cache_expired: 300              # 可选: 缓存过期秒数 (默认 300)
+
+    # 连接池
+      pool:
+        max: 100        # 最大打开连接数 (小于 10 时强制为 10)
+        total: 10       # 最大空闲连接数 (缺省为 5*max)
+        timeout: 60     # 空闲连接超时(秒)
+        lifeTime: 60    # 连接最大存活时间(分钟)
+
+    # 多库模式示例 (将 mssql_multidb 设为 true 并配置 dbNames)
+    # mssql_multidb: true
+    # mssql_dbNames: db1,db2
+    # mssql_db1: "sqlserver://sa:pwd1@host1:1433?database=db1&encrypt=disable"
+    # mssql_db2: "sqlserver://sa:pwd2@host2:1433?database=db2&encrypt=disable"
